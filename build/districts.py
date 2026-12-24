@@ -181,6 +181,101 @@ def maalem(pal):
                 'automated checks, no NuGet packages', ''.join(out), 'Maalem: a complete shop for Moroccan crafts with 82 automated checks')
 
 
+def battery(pal):
+    """A battery that fills at night and feeds the houses in the evening."""
+    iso, rng, out = Iso(560, 96, 25), random.Random(5), []
+    c = TILES['emerald']
+    out.append(iso.box(-.8, -.8, -.5, 11.4, 9.6, .5, pal['ground'], pal))
+    for x, y, t in [(-.2, -.2, 1.9), (2.1, -.2, 1.3), (-.2, 2.1, 1.2), (2.1, 2.1, 1.7)]:
+        roof = TILES[rng.choice(['coral', 'saffron', 'cobalt', 'rose'])]
+        out.append(iso.box(x, y, 0, 1.8, 1.8, t, pal['plaster'][0], pal, roof))
+        out.append(iso.windows(x, y + 1.8, 1.8, t + .1, pal, rng, z0=.3) + iso.windows(x + 1.8, y, 1.8, t + .1, pal, rng, facing='side', z0=.3))
+    # The cable, with energy flowing towards the houses
+    a, b, d = iso.at(6.4, 7.6), iso.at(3, 7.6), iso.at(3, 4)
+    wire = f'M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}L{d[0]:.0f} {d[1]:.0f}'
+    out.append(f'<path d="{wire}" fill="none" stroke="{pal["line"]}" stroke-width="7" stroke-linejoin="round"/><path d="{wire}" fill="none" stroke="{TILES["saffron"]}" stroke-width="4" stroke-dasharray="6 12" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="1.1s" repeatCount="indefinite"/></path>')
+    case = '#39426b' if pal['name'] == 'night' else '#4a5685'
+    for k, x in enumerate((6.4, 8.3)):
+        out.append(iso.box(x, 4.4, 0, 1.4, 4, 3, case, pal, shade(case, 1.3)))
+        out.append(iso.box(x + .4, 5.8, 3, .6, 1, .35, shade(case, 1.6), pal))
+        for i in range(5):
+            cell = iso.front(x + .15, 8.4, .25 + i * .53, 1.1, .4, shade(c, 1.3))
+            on = (.08 + i * .08, .92 - i * .08)
+            out.append(iso.front(x + .15, 8.4, .25 + i * .53, 1.1, .4, '#141a33') + f'<g>{cell}<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;{on[0]:.2f};{on[1]:.2f};1" calcMode="discrete" dur="9s" begin="-{3.2 + k * .4:.1f}s" repeatCount="indefinite"/></g>')
+    return card(pal, c, 'Tetouan Battery', ['Should a city buy a battery?', 'A forecast, an optimiser, and', 'an answer in dirhams.'], '28 M',
+                'dirhams saved a year, on real demand', ''.join(out), 'Tetouan Battery: a year of real demand, and a battery that pays for itself in about 6 years')
+
+
+def radar(pal):
+    """A sensor watches a room. Someone walks past, no camera involved."""
+    iso, out = Iso(560, 92, 30), []
+    c = TILES['cobalt']
+    wall = pal['plaster'][0]
+    out.append(iso.box(-.4, -.4, -.4, 8.4, 7, .4, pal['ground'], pal))
+    for i in range(8):
+        for j in range(6):
+            if (i + j) % 2:
+                out.append(iso.top(i, j, 0, 1, 1, shade(c, .55 if pal['name'] == 'night' else 1.55)))
+    out.append(iso.box(-.4, -.4, 0, 8.4, .3, 2.3, wall, pal) + iso.box(-.4, -.4, 0, .3, 2.6, 2.3, wall, pal))
+    out.append(iso.box(5.4, .1, 0, 2.2, 1.3, .5, TILES['coral'], pal, shade(TILES['coral'], 1.3)) + iso.box(5.4, .1, .5, 2.2, .35, .6, TILES['coral'], pal))
+    sx, sy = iso.at(1, .1, 1.7)
+    for i in range(4):
+        out.append(f'<ellipse cx="{sx:.0f}" cy="{sy:.0f}" fill="none" stroke="{TILES["sky"]}" stroke-width="4"><animate attributeName="rx" from="8" to="250" dur="4s" begin="-{i}s" repeatCount="indefinite"/><animate attributeName="ry" from="5" to="150" dur="4s" begin="-{i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="4s" begin="-{i}s" repeatCount="indefinite"/></ellipse>')
+    out.append(iso.box(.6, -.1, 1.45, .9, .22, .6, '#1b2447', pal, '#3b4a86') + f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="4" fill="#7dffcf" class="p"/>')
+    path = [iso.at(1.6, 5.2), iso.at(4.6, 3.2), iso.at(6.8, 3.4), iso.at(4.2, 5.4), iso.at(1.6, 5.2)]
+    d = 'M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in path)
+    skin, top = '#e9b48c', TILES['saffron']
+    out.append(f'<g><ellipse rx="13" ry="5" fill="#000" opacity=".28"/><g stroke-width="7" stroke-linecap="round" stroke="#25305f"><path d="M-3-22L-8-2"><animate attributeName="d" values="M-3-22L-8-2;M-3-22L5-2;M-3-22L-8-2" dur="1s" repeatCount="indefinite"/></path><path d="M3-22L6-2"><animate attributeName="d" values="M3-22L6-2;M3-22L-6-2;M3-22L6-2" dur="1s" repeatCount="indefinite"/></path></g><path d="M-9-22Q-10-46 0-46T9-22Z" fill="{top}"/><circle cy="-54" r="8" fill="{skin}"/><animateMotion path="{d}" dur="14s" repeatCount="indefinite"/></g>')
+    return card(pal, c, 'Fall Radar', ['Knows a fall from a walk with', 'radio waves alone: no camera,', 'nothing to wear.'], '0.90',
+                'macro F1 on the hackathon final test', ''.join(out), 'Fall Radar: six activities from radar without a camera, macro F1 of 0.90 on the hackathon final test')
+
+
+def safar(pal):
+    """A rental counter by the road: each parked car belongs to one customer at a time."""
+    iso, out = Iso(566, 84, 25), []
+    c = TILES['rose']
+    out.append(iso.box(-.8, -.8, -.5, 11.8, 9.8, .5, pal['ground'], pal))
+    out.append(iso.top(-.8, 6.2, 0, 11.8, 2, pal['road']))
+    for i in range(8):
+        out.append(iso.top(-.4 + i * 1.5, 7.12, 0, .8, .14, pal['line']))
+    rng = random.Random(9)
+    out.append(iso.box(-.2, -.2, 0, 4.2, 2.6, 2.1, pal['plaster'][0], pal, c))
+    out.append(iso.windows(-.2, 2.4, 4.2, 2.1, pal, rng, z0=.5, step=.8, size=(.45, .6)))
+    for i in range(4):
+        out.append(iso.star(.4 + i, 1.1, 2.1, .4, shade(c, 1.6), f'class="s" style="animation-delay:{i * .3}s"'))
+    for i, col in enumerate(['cobalt', 'saffron', 'emerald', 'coral']):
+        x = 5 + i * 1.45
+        out.append(iso.top(x - .12, .1, 0, .06, 3, pal['line']))
+        out.append(f'<g transform="translate({iso.at(x + .3, .9)[0] - iso.ox:.1f} {iso.at(x + .3, .9)[1] - iso.oy:.1f})">{iso.car(TILES[col], pal, 1.5, axis="y")}</g>')
+        px, py = iso.at(x + .6, .5, 1.5)
+        states = ['#35e08c', '#ff4b3a'] if i % 2 else ['#ff4b3a', '#35e08c']
+        out.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="6.5" stroke="#fff" stroke-width="2" fill="{states[0]}"><animate attributeName="fill" values="{states[0]};{states[1]}" calcMode="discrete" dur="{6 + i}s" repeatCount="indefinite"/></circle>')
+    for i, col in enumerate(['rose', 'sky', 'saffron']):
+        out.append(iso.move(iso.car(TILES[col], pal, 1.6), (-.8, 6.35 + (i % 2) * .9), (9.6, 6.35 + (i % 2) * .9), 8 + i * 2, i * 3))
+    return card(pal, c, 'Safar', ['A car rental agency, from', 'booking to invoice. Two people', 'can never book the same car.'], '48',
+                'automated tests, late returns predicted', ''.join(out), 'Safar: a car rental agency in Java with 48 automated tests')
+
+
+def educonnect(pal):
+    """Campuses around the world, and students travelling between them."""
+    iso, rng, out = Iso(596, 74, 22), random.Random(4), []
+    c = TILES['sky']
+    spots = [(0, 0, 'coral'), (6, -1.2, 'emerald'), (-1.2, 6, 'saffron'), (5.4, 5.4, 'cobalt'), (11, 3.6, 'rose')]
+    mid = [iso.at(x + 1.2, y + 1.2, .3) for x, y, _ in spots]
+    links = [(0, 1), (0, 2), (0, 3), (1, 3), (2, 3), (3, 4), (1, 4)]
+    curve = lambda a, b: f'M{a[0]:.0f} {a[1]:.0f}Q{(a[0] + b[0]) / 2:.0f} {(a[1] + b[1]) / 2 - 46:.0f} {b[0]:.0f} {b[1]:.0f}'
+    for x, y, col in spots:
+        out.append(iso.box(x, y, 0, 3, 3, .35, pal['ground'], pal))
+        out.append(iso.box(x + .4, y + .4, .35, 2.1, 1.3, 1.5, pal['plaster'][0], pal, TILES[col]))
+        out.append(iso.windows(x + .4, y + 1.7, 2.1, 1.6, pal, rng, z0=.7, step=.55, size=(.26, .4)))
+    for k, (i, j) in enumerate(links):
+        p = curve(mid[i], mid[j])
+        out.append(f'<path d="{p}" fill="none" stroke="{pal["line"]}" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>')
+        out.append(f'<g><path d="M-15-2L0-9 15-2 0 5Z" fill="#1a2350" stroke="#fff" stroke-width="1.6"/><path d="M-8 1V8Q0 13 8 8V1L0 5Z" fill="{TILES[spots[j][2]]}"/><path d="M11-1V8" stroke="{TILES["saffron"]}" stroke-width="2.4"/><animateMotion path="{p}" dur="{6 + k % 3}s" begin="-{k * 1.3:.1f}s" repeatCount="indefinite"/></g>')
+    return card(pal, c, 'EduConnect', ['Study without going broke:', 'scholarships, free courses and', 'visa rules, on web and phone.'], '18',
+                'country guides, in five languages', ''.join(out), 'EduConnect: 18 country guides in five languages, for the web and phones')
+
+
 def urbaiq(pal):
     """Crossroads that pass traffic to each other. Work in progress, so there is a crane."""
     iso, out = Iso(572, 98, 21.5), []
@@ -233,5 +328,5 @@ def metro(pal):
 
 if __name__ == '__main__':
     for pal in (NIGHT, DAY):
-        for draw in (smartcompta, wikimedia, solar, pharmacy, unimaster, maalem, urbaiq, metro):
+        for draw in (battery, radar, safar, educonnect, smartcompta, wikimedia, solar, pharmacy, unimaster, maalem, urbaiq, metro):
             (HERE.parent / 'assets' / f'{draw.__name__}-{pal["name"]}.svg').write_text(draw(pal))
