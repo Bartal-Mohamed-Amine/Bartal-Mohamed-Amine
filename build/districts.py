@@ -237,6 +237,41 @@ def dams(pal):
                 'satellite views over nine years', ''.join(out), 'Dams from Space: the water behind ten Moroccan dams, measured every week from free satellite images, since 2017')
 
 
+def cards(pal):
+    """A payment terminal reads cards one after the other. Most receipts are green, one is refused."""
+    iso, out = Iso(566, 118, 30), []
+    c, night = TILES['rose'], pal['name'] == 'night'
+    out.append(iso.box(-.6, -.6, -.5, 9, 7, .5, pal['ground'], pal))
+    # The terminal: keys in front, screen behind, and the slot for the receipt
+    body = '#39426b' if night else '#4a5685'
+    out.append(iso.box(1, .4, 0, 3.4, 5.4, 1.1, body, pal, shade(body, 1.25)))
+    out.append(iso.top(1.35, 1.2, 1.1, 2.7, 1.3, '#0d1533'))
+    for k, (ok, text) in enumerate([(True, 'YES'), (True, 'YES'), (False, 'NO'), (True, 'YES')]):
+        on = [k / 4, (k + 1) / 4]
+        x, y = iso.at(2.7, 1.98, 1.1)
+        word = f'<g transform="matrix(.92 .30 -.75 .50 {x:.0f} {y:.0f})">' + SIGN.draw(text, 0, 9, 26, '#6dffb0' if ok else '#ff6b5c', 'middle') + '</g>'
+        # Visible only during its own quarter of the loop
+        values, times = ('1;0', f'0;{on[1]}') if k == 0 else ('0;1;0', f'0;{on[0]};{on[1]}') if k < 3 else ('0;1', f'0;{on[0]}')
+        out.append(f'<g opacity="{1 if k == 0 else 0}">{word}<animate attributeName="opacity" values="{values}" keyTimes="{times}" calcMode="discrete" dur="8s" repeatCount="indefinite"/></g>')
+    for i in range(3):
+        for j in range(4):
+            key = [TILES['coral'], TILES['saffron'], TILES['emerald']][i] if j == 3 else '#dfe4f7'
+            out.append(iso.box(1.4 + i * .9, 2.85 + j * .7, 1.1, .68, .45, .13, key, pal))
+    out.append(iso.box(1.3, .5, 1.1, 2.8, .3, .25, shade(body, .7), pal))
+    # Cards come from the right, touch the terminal, and leave
+    a, b = iso.at(7.6, 3.2, 1.5), iso.at(4.9, 3.2, 1.5)
+    for k, color in enumerate((TILES['saffron'], TILES['emerald'], '#1b2447', TILES['sky'])):
+        flat = Iso(0, 0, 30)
+        card_ = flat.box(0, 0, 0, 2.3, 1.45, .08, color, pal, shade(color, 1.12)) + flat.top(.3, .3, .08, .45, .35, '#ffe08a') + flat.top(.3, .95, .08, 1.5, .14, '#ffffff', 'opacity=".75"')
+        start, half, end = k / 4, k / 4 + .1, k / 4 + .24
+        times = f'0;{max(start, .001):.3f};{half:.3f};{half + .06:.3f};{end:.3f};1'
+        away, near = f'{a[0]:.0f} {a[1]:.0f}', f'{b[0]:.0f} {b[1]:.0f}'
+        out.append(f'<g opacity="0">{card_}<animateTransform attributeName="transform" type="translate" values="{away};{away};{near};{near};{away};{away}" keyTimes="{times}" dur="8s" repeatCount="indefinite"/>'
+                   f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{times}" dur="8s" repeatCount="indefinite"/></g>')
+    return card(pal, c, 'Accept or Refuse', ['Judges each card payment in', 'milliseconds, and says why', 'when it refuses.'], '77%',
+                'of stolen money saved, in simulation', ''.join(out), 'Accept or Refuse: a payment system in Java that saves 77% of the stolen money in simulation, against 26% for hand-written rules')
+
+
 def radar(pal):
     """A sensor watches a room. Someone walks past, no camera involved."""
     iso, out = Iso(560, 92, 30), []
@@ -330,10 +365,10 @@ def urbaiq(pal):
 
 
 LINES = [
-    ('Data engineering', 'rose', [('Spark', 'Dams'), ('Dagster', 'Dams'), ('DuckDB', 'Battery'), ('pandas', 'Credit risk'), ('Docker', 'UniMaster'), ('GitHub CI', '7 projects')]),
+    ('Data engineering', 'rose', [('Spark', 'Dams'), ('Dagster', 'Dams'), ('DuckDB', 'Battery'), ('Kafka', 'Card fraud'), ('Docker', 'UniMaster'), ('GitHub CI', '8 projects')]),
     ('Machine learning', 'coral', [('Python', 'Dams'), ('LightGBM', 'Fall Radar'), ('scikit-learn', 'Credit risk'), ('Optimisation', 'Battery'), ('Gemini', 'SmartCompta'), ('OCR', 'SmartCompta')]),
-    ('Databases', 'saffron', [('PostgreSQL', 'UniMaster'), ('MySQL', 'Safar'), ('Redis', 'Wikipedia'), ('Cassandra', 'Labs'), ('MongoDB', 'Labs'), ('Neo4j', 'Labs')]),
-    ('Back end', 'emerald', [('Node.js', 'UniMaster'), ('Spring Boot', 'Pharmacy'), ('Struts 2', 'Safar'), ('ASP.NET', 'Maâlem'), ('Django', 'LibraX'), ('FastAPI', 'Wikipedia')]),
+    ('Databases', 'saffron', [('PostgreSQL', 'UniMaster'), ('MySQL', 'Safar'), ('Redis', 'Card fraud'), ('Cassandra', 'Labs'), ('MongoDB', 'Labs'), ('Neo4j', 'Labs')]),
+    ('Back end', 'emerald', [('Node.js', 'UniMaster'), ('Spring Boot', 'Card fraud'), ('Struts 2', 'Safar'), ('ASP.NET', 'Maâlem'), ('Django', 'LibraX'), ('FastAPI', 'Wikipedia')]),
     ('Web, mobile, cloud', 'cobalt', [('React', 'CampusNexus'), ('TypeScript', 'EduConnect'), ('Expo', 'EduConnect'), ('three.js', 'Maâlem'), ('Canvas', 'Dams'), ('Azure', 'Pharmacy')]),
 ]
 
@@ -369,5 +404,5 @@ def legend():
 
 if __name__ == '__main__':
     for pal in (NIGHT, DAY):
-        for draw in (dams, battery, radar, safar, educonnect, smartcompta, wikimedia, solar, pharmacy, unimaster, maalem, urbaiq, metro):
+        for draw in (dams, cards, battery, radar, safar, educonnect, smartcompta, wikimedia, solar, pharmacy, unimaster, maalem, urbaiq, metro):
             (HERE.parent / 'assets' / f'{draw.__name__}-{pal["name"]}.svg').write_text(draw(pal))
