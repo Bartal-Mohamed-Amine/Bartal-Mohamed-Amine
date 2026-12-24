@@ -20,7 +20,7 @@ Every district below is something I built. Click one to see the code.
 
 `JavaScript` `Canvas` `Orbital mechanics` · [open the live simulation](https://bartal-mohamed-amine.github.io/solar-system-website/simulation.html)
 
-<a href="https://github.com/Bartal-Mohamed-Amine/UniMaster"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/unimaster-night.svg"><img alt="UniMaster: a university platform with 19 API tests and a full browser test" src="assets/unimaster-day.svg" width="100%"></picture></a>
+<a href="https://github.com/Bartal-Mohamed-Amine/UniMaster"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/unimaster-night.svg"><img alt="UniMaster: a university platform with 22 API tests and a full browser test" src="assets/unimaster-day.svg" width="100%"></picture></a>
 
 `Node.js` `Express` `PostgreSQL` `Docker` · [open the live demo](https://bartal-mohamed-amine.github.io/UniMaster/)
 

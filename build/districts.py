@@ -148,8 +148,8 @@ def unimaster(pal):
         out.append(f'<g><ellipse rx="6" ry="3" fill="#000" opacity=".25"/><path d="M-6 0Q-7-17 0-17T6 0Z" fill="{TILES[col]}"/><circle cy="-21" r="5" fill="#e9b48c"/><animateMotion path="M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}" dur="8s" begin="-{i * 2}s" repeatCount="indefinite"/></g>')
     for sx in (3.4, 6.2):
         out.append(iso.box(sx, 5.2, 0, .8, .8, 1.5, c, pal, shade(c, 1.4)))
-    return card(pal, c, 'UniMaster', ['Teachers publish, students learn.', 'Try it live as either one, with', 'no account needed.'], '19',
-                'API tests, plus a full browser run', ''.join(out), 'UniMaster: a university platform with 19 API tests and a full browser test')
+    return card(pal, c, 'UniMaster', ['Teachers publish, students learn.', 'Try it live as either one, with', 'no account needed.'], '22',
+                'API tests, plus a full browser run', ''.join(out), 'UniMaster: a university platform with 22 API tests and a full browser test')
 
 
 def maalem(pal):
