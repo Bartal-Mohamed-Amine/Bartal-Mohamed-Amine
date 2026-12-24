@@ -7,17 +7,17 @@ Fourth-year **Big Data and AI** engineering student at the International Univers
 
 ## Data and AI
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/battery-night.svg"><img alt="Tetouan Battery: should a city buy a battery? A year of real demand, a forecast, an optimiser, and an answer in dirhams" src="assets/battery-day.svg" width="100%"></picture>
+<a href="https://github.com/Bartal-Mohamed-Amine/grid-battery-planner"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/battery-night.svg"><img alt="Tetouan Battery: should a city buy a battery? A year of real demand, a forecast, an optimiser, and an answer in dirhams" src="assets/battery-day.svg" width="100%"></picture></a>
 
-`Python` `DuckDB SQL` `LightGBM` `Linear programming` · code going public soon
+`Python` `DuckDB SQL` `LightGBM` `Linear programming`
 
 <a href="https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/smartcompta-night.svg"><img alt="SmartCompta AI: 17 of 24 accounting cases right from start to finish, against 10 of 24 for Gemini alone" src="assets/smartcompta-day.svg" width="100%"></picture></a>
 
 `Python` `Gemini` `Tesseract OCR` `scikit-learn` · with Ali Guelzim
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/radar-night.svg"><img alt="Fall Radar: tells falls from everyday movements with radar, without a camera. Macro F1 of 0.90 on the hackathon final test" src="assets/radar-day.svg" width="100%"></picture>
+<a href="https://github.com/Bartal-Mohamed-Amine/radar-fall-detection"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/radar-night.svg"><img alt="Fall Radar: tells falls from everyday movements with radar, without a camera. Macro F1 of 0.90 on the hackathon final test" src="assets/radar-day.svg" width="100%"></picture></a>
 
-`Python` `Signal processing` `LightGBM` · code going public soon
+`Python` `Signal processing` `LightGBM`
 
 <a href="https://github.com/Bartal-Mohamed-Amine/wikimedia-trending-topics-nosql-redis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/wikimedia-night.svg"><img alt="Wikipedia Radar: 883 million log lines over 7 days, ranked in Redis" src="assets/wikimedia-day.svg" width="100%"></picture></a>
 
