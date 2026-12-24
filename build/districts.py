@@ -365,11 +365,11 @@ def urbaiq(pal):
 
 
 LINES = [
-    ('Data engineering', 'rose', [('Spark', 'Dams'), ('Dagster', 'Dams'), ('DuckDB', 'Battery'), ('Kafka', 'Card fraud'), ('Docker', 'UniMaster'), ('GitHub CI', '8 projects')]),
+    ('Data engineering', 'rose', [('Spark', 'Dams'), ('Dagster', 'Dams'), ('DuckDB', 'Battery'), ('Kafka', 'Card fraud'), ('Docker', 'EliteRentals'), ('GitHub CI', '8 projects')]),
     ('Machine learning', 'coral', [('Python', 'Dams'), ('LightGBM', 'Fall Radar'), ('scikit-learn', 'Credit risk'), ('Optimisation', 'Battery'), ('Gemini', 'SmartCompta'), ('OCR', 'SmartCompta')]),
-    ('Databases', 'saffron', [('PostgreSQL', 'UniMaster'), ('MySQL', 'Safar'), ('Redis', 'Card fraud'), ('Cassandra', 'Labs'), ('MongoDB', 'Labs'), ('Neo4j', 'Labs')]),
+    ('Databases', 'saffron', [('PostgreSQL', 'UniMaster'), ('MySQL', 'SEMS'), ('Redis', 'Card fraud'), ('Cassandra', 'Labs'), ('MongoDB', 'Labs'), ('Neo4j', 'Labs')]),
     ('Back end', 'emerald', [('Node.js', 'UniMaster'), ('Spring Boot', 'Card fraud'), ('Struts 2', 'Safar'), ('ASP.NET', 'Maâlem'), ('Django', 'LibraX'), ('FastAPI', 'Wikipedia')]),
-    ('Web, mobile, cloud', 'cobalt', [('React', 'CampusNexus'), ('TypeScript', 'EduConnect'), ('Expo', 'EduConnect'), ('three.js', 'Maâlem'), ('Canvas', 'Dams'), ('Azure', 'Pharmacy')]),
+    ('Web, mobile, cloud', 'cobalt', [('React', 'CampusNexus'), ('TypeScript', 'EduConnect'), ('Expo', 'EduConnect'), ('three.js', 'Maâlem'), ('Canvas', 'Solar System'), ('Azure', 'Pharmacy')]),
 ]
 
 
