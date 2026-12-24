@@ -71,6 +71,6 @@ Under construction. No code to show yet.
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills. Data and AI: Python, scikit-learn, LangChain, Gemini, Spark. Databases: PostgreSQL, Redis, Cassandra, MongoDB, Neo4j. Back end: Django, Spring Boot, ASP.NET, Node.js, Struts. Web and cloud: React, Next.js, TypeScript, Docker, Azure" src="assets/metro-day.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills, with a project for each. Data engineering: Spark (Dams), Dagster (Dams), DuckDB (Battery), pandas (Credit risk), Docker (UniMaster), GitHub CI (7 projects). Machine learning: Python (Dams), LightGBM (Fall Radar), scikit-learn (Credit risk), Optimisation (Battery), Gemini (SmartCompta), OCR (SmartCompta). Databases: PostgreSQL (UniMaster), MySQL (Safar), Redis (Wikipedia), Cassandra (Labs), MongoDB (Labs), Neo4j (Labs). Back end: Node.js (UniMaster), Spring Boot (Pharmacy), Struts 2 (Safar), ASP.NET (Maâlem), Django (LibraX), FastAPI (Wikipedia). Web, mobile, cloud: React (CampusNexus), TypeScript (EduConnect), Expo (EduConnect), three.js (Maâlem), Canvas (Dams), Azure (Pharmacy)" src="assets/metro-day.svg" width="100%"></picture>
 
 <sub>Switch GitHub between light and dark mode and the sun sets over the city. No template: [a few hundred lines of Python](build/) draw all of it.</sub>
