@@ -1,4 +1,5 @@
 """One wide card per project. Each scene shows what the project does, with its own measured numbers."""
+import json
 import random
 from kit import *
 
@@ -206,6 +207,36 @@ def battery(pal):
                 'dirhams saved a year, on real demand', ''.join(out), 'Tetouan Battery: a year of real demand, and a battery that pays for itself in about 6 years')
 
 
+def dams(pal):
+    """The real shape of the Al Massira lake, filling from its lowest to its highest level under a satellite."""
+    iso, out = Iso(556, 112, 27), []
+    c, night = TILES['sky'], pal['name'] == 'night'
+    land = '#6b4a35' if night else '#d3a87c'
+    out.append(iso.box(-.5, -.5, -.6, 10.4, 7, .6, land, pal))
+    levels = json.loads((HERE / 'al_massira.json').read_text())
+
+    def flat(rings):
+        points = lambda ring: 'L'.join('{:.1f} {:.1f}'.format(*iso.at(.1 + 9.2 * x, .3 + 9.2 * y)) for x, y in ring)
+        return ''.join(f'M{points(ring)}Z' for ring in rings)
+
+    out.append(f'<path d="{flat(levels[-1]["rings"])}" fill="{"#b39a78" if night else "#f3e4c6"}" fill-rule="evenodd"/>')
+    n = len(levels)
+    for k in reversed(range(n)):
+        # Each ring gets wet a little later than the one below it, and dries a little sooner
+        on, off = .04 + .42 * k / n, .96 - .30 * k / n
+        blink = '' if k == 0 else f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{on:.3f};{on + .05:.3f};{off - .05:.3f};{off:.3f};1" dur="14s" begin="-6s" repeatCount="indefinite"/>'
+        blue = shade('#0f6f8c', (.7, .78, .86, .94, 1.08, 1.2, 1.34)[k])
+        out.append(f'<path d="{flat(levels[k]["rings"])}" fill="{blue}" fill-rule="evenodd">{blink}</path>')
+    # The satellite, and the strip of ground that it sees
+    a, b = iso.at(3, 6.2), iso.at(6.4, -.2)
+    out.append(f'<g><path d="M640 62L{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}Z" fill="{"#8fe6ff" if night else "#ffffff"}" opacity=".2"/>'
+               f'<g transform="translate(640 48) rotate(-14)"><path d="M-62-13H-20V13H-62ZM20-13H62V13H20Z" fill="#2b4fc4"/><path d="M-48-13V13M-34-13V13M34-13V13M48-13V13M-62 0H-20M20 0H62" stroke="#a9c4ff" stroke-width="2"/><path d="M-20 0H20" stroke="#8a93b5" stroke-width="5"/>'
+               f'<rect x="-14" y="-18" width="28" height="34" rx="5" fill="{TILES["saffron"]}"/><path d="M-9 16H9L6 26H-6Z" fill="#39426b"/></g>'
+               '<animateTransform attributeName="transform" type="translate" values="-50 -8;70 14;-50 -8" dur="14s" repeatCount="indefinite"/></g>')
+    return card(pal, c, 'Dams from Space', ['The water behind ten dams,', 'measured every week from', 'free satellite images.'], '6,600',
+                'satellite views over nine years', ''.join(out), 'Dams from Space: the water behind ten Moroccan dams, measured every week from free satellite images, since 2017')
+
+
 def radar(pal):
     """A sensor watches a room. Someone walks past, no camera involved."""
     iso, out = Iso(560, 92, 30), []
@@ -304,7 +335,7 @@ def metro(pal):
     night = pal['name'] == 'night'
     bg, text, soft = ('#0d1533', '#fff8ea', '#b9c2e8') if night else ('#fff6e4', '#121a3a', '#4b557d')
     lines = [
-        ('Data and AI', 'coral', 150, ['Python', 'scikit-learn', 'LangChain', 'Gemini', 'OCR']),
+        ('Data and AI', 'coral', 150, ['Python', 'scikit-learn', 'LangChain', 'Gemini', 'Spark']),
         ('Databases', 'saffron', 250, ['PostgreSQL', 'Redis', 'Cassandra', 'MongoDB', 'Neo4j']),
         ('Back end', 'emerald', 350, ['Django', 'Spring Boot', 'ASP.NET', 'Node.js', 'Struts']),
         ('Web and cloud', 'cobalt', 450, ['React', 'Next.js', 'TypeScript', 'Docker', 'Azure']),
@@ -328,5 +359,5 @@ def metro(pal):
 
 if __name__ == '__main__':
     for pal in (NIGHT, DAY):
-        for draw in (battery, radar, safar, educonnect, smartcompta, wikimedia, solar, pharmacy, unimaster, maalem, urbaiq, metro):
+        for draw in (dams, battery, radar, safar, educonnect, smartcompta, wikimedia, solar, pharmacy, unimaster, maalem, urbaiq, metro):
             (HERE.parent / 'assets' / f'{draw.__name__}-{pal["name"]}.svg').write_text(draw(pal))
