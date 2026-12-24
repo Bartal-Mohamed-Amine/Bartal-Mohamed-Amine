@@ -2,11 +2,27 @@
 
 Fourth-year **Big Data and AI** engineering student at the International University of Rabat. In summer 2026 I interned with an OCP and UM6P team, building an AI project-management platform.
 
-Every district below is something I built. Click one to see the code.
+Every district below is something I built. If its code is public, a click takes you there.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/battery-night.svg"><img alt="Tetouan Battery: should a city buy a battery? A year of real demand, a forecast, an optimiser, and an answer in dirhams" src="assets/battery-day.svg" width="100%"></picture>
+
+`Python` `DuckDB SQL` `LightGBM` `Linear programming` · code going public soon
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/radar-night.svg"><img alt="Fall Radar: tells falls from everyday movements with radar, without a camera. Macro F1 of 0.90 on the hackathon final test" src="assets/radar-day.svg" width="100%"></picture>
+
+`Python` `Signal processing` `LightGBM` · code going public soon
 
 <a href="https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/smartcompta-night.svg"><img alt="SmartCompta AI: 17 of 24 accounting cases right from start to finish, against 10 of 24 for Gemini alone" src="assets/smartcompta-day.svg" width="100%"></picture></a>
 
 `Python` `Gemini` `Tesseract OCR` `scikit-learn` · with Ali Guelzim
+
+<a href="https://github.com/Bartal-Mohamed-Amine/educonnect/tree/rebuild"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/educonnect-night.svg"><img alt="EduConnect: scholarships, free courses and visa rules for students, with 18 country guides in five languages" src="assets/educonnect-day.svg" width="100%"></picture></a>
+
+`TypeScript` `Expo` `Express` `PostgreSQL` · the new version is on the `rebuild` branch
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/safar-night.svg"><img alt="Safar: a car rental agency from booking to invoice, in Java, with 48 automated tests" src="assets/safar-day.svg" width="100%"></picture>
+
+`Java` `Struts 2` `Hibernate` `MySQL` · code on request
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/maalem-night.svg"><img alt="Maâlem: a complete shop for Moroccan crafts, with 82 automated checks and no NuGet packages" src="assets/maalem-day.svg" width="100%"></picture>
 
@@ -31,6 +47,14 @@ Every district below is something I built. Click one to see the code.
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/urbaiq-night.svg"><img alt="UrbaIQ: distributed traffic control with reinforcement learning, in progress" src="assets/urbaiq-day.svg" width="100%"></picture>
 
 Under construction. No code to show yet.
+
+**Also built, without public code**
+
+- **Credit risk**: predicting loan default, in a team of four
+- **SEMS**: a school exam system designed around database security, in a team of four
+- **CampusNexus**: a university ERP with 8 roles and over 40 tables, in React, PHP and MySQL
+- **EliteRentals**: luxury car rental, in Symfony, React, Docker and Redis
+- **LibraX**: a library with several branches, in Django, PostgreSQL and Celery
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills. Data and AI: Python, scikit-learn, LangChain, Gemini, OCR. Databases: PostgreSQL, Redis, Cassandra, MongoDB, Neo4j. Back end: Django, Spring Boot, ASP.NET, Node.js, Struts. Web and cloud: React, Next.js, TypeScript, Docker, Azure" src="assets/metro-day.svg" width="100%"></picture>
 
