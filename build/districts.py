@@ -148,8 +148,37 @@ def unimaster(pal):
         out.append(f'<g><ellipse rx="6" ry="3" fill="#000" opacity=".25"/><path d="M-6 0Q-7-17 0-17T6 0Z" fill="{TILES[col]}"/><circle cy="-21" r="5" fill="#e9b48c"/><animateMotion path="M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}" dur="8s" begin="-{i * 2}s" repeatCount="indefinite"/></g>')
     for sx in (3.4, 6.2):
         out.append(iso.box(sx, 5.2, 0, .8, .8, 1.5, c, pal, shade(c, 1.4)))
-    return card(pal, c, 'UniMaster', ['Courses, quizzes and accounts', 'behind one secured API, tested', 'against a real database.'], '16',
-                'end-to-end tests, run on every push', ''.join(out), 'UniMaster: a university API with 16 end-to-end tests')
+    return card(pal, c, 'UniMaster', ['Teachers publish, students learn.', 'Try it live as either one, with', 'no account needed.'], '19',
+                'API tests, plus a full browser run', ''.join(out), 'UniMaster: a university platform with 19 API tests and a full browser test')
+
+
+def maalem(pal):
+    """A carpet weaving itself in a souk, next to stacked pots."""
+    iso, out = Iso(560, 84, 24.5), []
+    c = TILES['saffron']
+    out.append(iso.box(-.8, -.8, -.4, 11.6, 9.8, .4, pal['ground'], pal))
+    cols = ['coral', 'cobalt', 'emerald', 'saffron', 'rose']
+    rows, across = 14, 10
+    for r in range(rows):
+        cells = []
+        for k in range(across):
+            dx, dy = abs(k - 4.5), abs(r - 6.5)
+            ring = int(dx + dy)
+            col = TILES[cols[ring % 5]] if 0 < k < across - 1 and 0 < r < rows - 1 else shade(TILES['coral'], .6)
+            cells.append(iso.top(1.1 + k * .62, .2 + r * .56, .06, .63, .57, col))
+            if ring % 3 == 1 and 0 < k < across - 1:
+                cells.append(iso.star(1.41 + k * .62, .48 + r * .56, .06, .2, shade(col, 1.6)))
+        t = r / rows * .62
+        out.append(f'<g>{"".join(cells)}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{t:.3f};{t + .02:.3f};.96;1" dur="13s" begin="-9s" repeatCount="indefinite"/></g>')
+    for x, y, r, col in [(9, 1, 17, 'coral'), (9.3, 3.1, 13, 'cobalt'), (8.9, 5, 19, 'emerald'), (9.4, 7.2, 14, 'saffron')]:
+        px, py = iso.at(x, y)
+        base = TILES[col]
+        out.append(f'<g transform="translate({px:.0f} {py:.0f})"><ellipse rx="{r}" ry="{r * .4:.1f}" fill="#000" opacity=".22"/>'
+                   f'<path d="M{-r * .5:.1f} 0C{-r * 1.35:.1f} {-r:.1f} {-r:.1f} {-r * 1.9:.1f} {-r * .4:.1f} {-r * 2.1:.1f}V{-r * 2.6:.1f}H{r * .4:.1f}V{-r * 2.1:.1f}C{r:.1f} {-r * 1.9:.1f} {r * 1.35:.1f} {-r:.1f} {r * .5:.1f} 0Z" fill="{base}"/>'
+                   f'<path d="M{-r * .97:.1f} {-r * 1.15:.1f}Q0 {-r * .75:.1f} {r * .97:.1f} {-r * 1.15:.1f}" stroke="{shade(base, 1.6)}" stroke-width="3" fill="none" stroke-dasharray="4 3"/>'
+                   f'<ellipse cy="{-r * 2.6:.1f}" rx="{r * .52:.1f}" ry="{r * .2:.1f}" fill="{shade(base, .45)}"/></g>')
+    return card(pal, c, 'Maâlem', ['A complete shop for Moroccan', 'crafts: cash or card, delivery', 'tracking and loyalty points.'], '82',
+                'automated checks, no NuGet packages', ''.join(out), 'Maalem: a complete shop for Moroccan crafts with 82 automated checks')
 
 
 def urbaiq(pal):
@@ -204,5 +233,5 @@ def metro(pal):
 
 if __name__ == '__main__':
     for pal in (NIGHT, DAY):
-        for draw in (smartcompta, wikimedia, solar, pharmacy, unimaster, urbaiq, metro):
+        for draw in (smartcompta, wikimedia, solar, pharmacy, unimaster, maalem, urbaiq, metro):
             (HERE.parent / 'assets' / f'{draw.__name__}-{pal["name"]}.svg').write_text(draw(pal))
