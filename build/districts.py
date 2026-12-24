@@ -1,0 +1,208 @@
+"""One wide card per project. Each scene shows what the project does, with its own measured numbers."""
+import random
+from kit import *
+
+W, H = 840, 330
+
+
+def card(pal, color, title, lines, figure, caption, scene, label, css='', defs=''):
+    night = pal['name'] == 'night'
+    base = shade(color, .2) if night else shade(color, 1.82)
+    glow = shade(color, .5) if night else shade(color, 1.5)
+    text, soft = ('#fff8ea', '#e2e0f0') if night else ('#121a3a', '#333c61')
+    accent = shade(color, 1.35) if night else shade(color, .62)
+    defs = f'<radialGradient id="g" cx=".74" cy=".52" r=".62"><stop stop-color="{glow}"/><stop offset="1" stop-color="{base}"/></radialGradient><clipPath id="r"><rect width="{W}" height="{H}" rx="24"/></clipPath>' + defs
+    words = SIGN.draw(title, 36, 66, 36, text)
+    words += ''.join(BODY.draw(l, 37, 105 + i * 29, 21.5, soft) for i, l in enumerate(lines))
+    words += SIGN.draw(figure, 35, 262, 56, accent)
+    words += ''.join(BODY.draw(l, 37, 291 + i * 24, 19, soft) for i, l in enumerate([caption]))
+    return svg(W, H, f'<g clip-path="url(#r)"><rect width="{W}" height="{H}" fill="url(#g)"/>{scene}{words}</g>', label, css, defs)
+
+
+def paper(iso, x, y, z, pal, mark=None):
+    sheet = iso.top(x, y, z, .9, 1.2, '#ffffff')
+    sheet += ''.join(iso.top(x + .14, y + .2 + i * .2, z, .62 if i % 2 else .45, .07, '#9aa3c4') for i in range(3))
+    if mark:
+        sheet += iso.top(x + .45, y + .82, z, .32, .26, mark)
+    return sheet
+
+
+def smartcompta(pal):
+    """Invoices enter white, pass the scanner, and leave approved or refused."""
+    iso = Iso(535, 124, 28)
+    belt, out = shade('#3b4168', 1 if pal['name'] == 'night' else 1.5), []
+    out.append(iso.box(-2.4, 1.2, 0, 13.6, 2, .5, belt, pal))
+    for i in range(27):
+        out.append(iso.top(-2.4 + i * .5, 1.2, .5, .05, 2, shade(belt, .75)))
+    seconds, papers = 14, 7
+    for i in range(papers):
+        mark = TILES['coral'] if i in (2, 5) else TILES['emerald']
+        a, b = iso.at(-2.4, 0), iso.at(10.3, 0)
+        before, after = paper(iso, 0, 1.6, .56, pal), paper(iso, 0, 1.6, .56, pal, mark)
+        o = iso.at(0, 0)
+        out.append(f'<g>{before}<g opacity="0">{after}<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.5;.5;1" calcMode="discrete" dur="{seconds}s" begin="-{i * seconds / papers:.1f}s" repeatCount="indefinite"/></g>'
+                   f'<animateTransform attributeName="transform" type="translate" from="{a[0] - o[0]:.1f} {a[1] - o[1]:.1f}" to="{b[0] - o[0]:.1f} {b[1] - o[1]:.1f}" dur="{seconds}s" begin="-{i * seconds / papers:.1f}s" repeatCount="indefinite"/></g>')
+    c = TILES['emerald']
+    out.append(iso.box(2.1, 3.25, 0, 2.6, .45, 2.5, c, pal))
+    out.append(iso.box(2.1, .7, 2.5, 2.6, 3, .8, c, pal, shade(c, 1.25)))
+    for i in range(3):
+        out.append(iso.star(2.65 + i * .78, 2.2, 3.3, .33, shade(c, 1.65), f'class="s" style="animation-delay:{i * .4}s"'))
+    out.append(iso.front(2.45, 3.7, 1.0, 1.9, .9, '#0b1c22') + iso.front(2.6, 3.7, 1.35, 1.6, .14, '#7dffcf', 'class="p"'))
+    return card(pal, TILES['emerald'], 'SmartCompta AI', ['Reads invoices, checks the maths,', 'matches payments, and refuses', 'when it is not sure.'], '17 / 24',
+                'cases right, 10 / 24 for Gemini alone', ''.join(out), 'SmartCompta AI: 17 of 24 cases right from start to finish, against 10 of 24 for Gemini alone')
+
+
+def wikimedia(pal):
+    """Real data: one column per hour, one row per day, 17 to 23 November 2026."""
+    hours = [int(v) for v in (HERE / 'wikimedia_hours.csv').read_text().split(',')]
+    low, high, out = min(hours), max(hours), []
+    iso = Iso(498, 124, 13.6)
+    c = TILES['saffron']
+    out.append(iso.box(-.6, -.6, -.5, 25.2, 15.2, .5, shade(c, .55 if pal['name'] == 'night' else .8), pal))
+    for day in range(7):
+        for hour in range(24):
+            t = (hours[day * 24 + hour] - low) / (high - low)
+            tall = .5 + t * 5.2
+            col = [TILES['sky'], TILES['cobalt'], TILES['rose'], TILES['coral'], TILES['saffron']][min(4, int(t * 5))]
+            out.append(f'<g class="b" style="animation-delay:{(hour + day * 2) * .09 - 4:.2f}s">{iso.box(hour, day * 2, 0, .8, 1.3, tall, col, pal, shade(col, 1.3))}</g>')
+    css = '.b{animation:b 4s infinite ease-in-out}@keyframes b{0%,70%,100%{transform:none}85%{transform:translateY(-5px)}}'
+    return card(pal, c, 'Wikipedia Radar', ['Spots what the world is suddenly', 'reading. Each bar is one real hour', 'of Wikipedia traffic.'], '883 M',
+                'log lines processed over 7 days', ''.join(out), 'Wikipedia Radar: 883 million log lines over 7 days, ranked in Redis', css)
+
+
+def solar(pal):
+    """Planets at their computed positions on 24 December 2026."""
+    import json, subprocess
+    out, cx, cy = [], 602, 166
+    rng = random.Random(2)
+    if pal['name'] == 'night':
+        out += [f'<circle cx="{rng.uniform(380, 840):.0f}" cy="{rng.uniform(0, 330):.0f}" r="{rng.choice([.8, 1.2, 1.8])}" fill="#fff" opacity="{rng.uniform(.3, .9):.2f}"/>' for _ in range(70)]
+    planets = json.loads((HERE / 'planets.json').read_text())
+    look = dict(mercury=('#c9b49c', 5), venus=('#f3c15f', 8), earth=('#3f8cff', 9), mars=('#ff6a3d', 7), jupiter=('#e8a86b', 17), saturn=('#f1d48c', 14), uranus=('#8fe6ea', 11), neptune=('#4c6dff', 11))
+    ring = '#ffffff' if pal['name'] == 'night' else '#1b2f6b'
+    for i, (name, turn) in enumerate(planets.items()):
+        rx = 44 + i * 23.5
+        ry = rx * .56
+        out.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry:.1f}" fill="none" stroke="{ring}" stroke-opacity=".32" stroke-width="1.3"/>')
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="44" fill="#ffb21e" opacity=".3" class="p"/><circle cx="{cx}" cy="{cy}" r="25" fill="#ffc53d"/><circle cx="{cx - 6}" cy="{cy - 7}" r="12" fill="#ffe28a"/>')
+    for i, (name, turn) in enumerate(planets.items()):
+        rx, (col, r) = 44 + i * 23.5, look[name]
+        ry = rx * .56
+        n = 48
+        pts = [(cx + rx * math.cos(-turn - 2 * math.pi * k / n), cy + ry * math.sin(-turn - 2 * math.pi * k / n)) for k in range(n + 1)]
+        path = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)
+        body = f'<circle r="{r}" fill="{col}"/><circle cx="{-r * .3:.1f}" cy="{-r * .3:.1f}" r="{r * .5:.1f}" fill="{shade(col, 1.4)}" opacity=".7"/>'
+        if name == 'saturn':
+            body = f'<path d="M-25 6A25 8 -14 0 1 24 -6" fill="none" stroke="#f7e6b5" stroke-width="4"/>{body}<path d="M-25 6A25 8 -14 0 0 24 -6" fill="none" stroke="#f7e6b5" stroke-width="4"/>'
+        out.append(f'<g>{body}<animateMotion path="{path}" dur="{[7, 11, 16, 24, 48, 76, 110, 150][i]}s" repeatCount="indefinite"/></g>')
+    return card(pal, TILES['cobalt'], 'Solar System', ['Every planet where it really is,', 'on any date from 1800 to 2050.', 'Built on NASA orbital data.'], '0.2°',
+                'or better against Astropy, 24 checks', ''.join(out), 'Solar System: planet positions within 0.2 degrees of Astropy')
+
+
+def pharmacy(pal):
+    """A route finds the nearest pharmacy that has the medicine."""
+    iso, rng, out = Iso(566, 80, 29), random.Random(12), []
+    c = TILES['coral']
+    out.append(iso.box(-1.2, -1, -.5, 9.6, 8.6, .5, pal['ground'], pal))
+    for k in (1.4, 4.4):
+        out.append(iso.top(-1.2, k, 0, 9.6, .8, pal['road']) + iso.top(k + .3, -1, 0, .8, 8.6, pal['road']))
+    route = [iso.at(-1, 4.8), iso.at(2.1, 4.8), iso.at(2.1, 1.8), iso.at(5.1, 1.8), iso.at(5.1, 1.2)]
+    d = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in route)
+    shops = {(1, 0): True, (0, 1): False, (2, 1): False}
+    for r in range(3):
+        for k in range(3):
+            x, y = [-.8, 2.7, 5.7][k], [-.7, 2.4, 5.4][r]
+            w = [2.2, 1.7, 2.3][k]
+            shop = shops.get((k, r))
+            tall = .8 if shop is not None else rng.choice([.6, .8, 1.0])
+            out.append(iso.box(x, y, 0, w, 1.75, tall, pal['plaster'][0], pal, TILES['emerald'] if shop is not None else shade(pal['plaster'][0], .8)))
+            out.append(iso.windows(x, y + 1.75, w, tall + .1, pal, rng, z0=.25) + iso.windows(x + w, y, 1.75, tall + .1, pal, rng, facing='side', z0=.25))
+            if shop is not None:
+                px, py = iso.at(x + w / 2, y + .9, tall)
+                on = '#7dffb8' if shop else '#93a3a0'
+                out.append(f'<g transform="translate({px:.1f} {py - 20:.1f})"><path d="M-1 20V6h2v14Z" fill="#fff"/><path {"class=" + chr(34) + "p" + chr(34) if shop else ""} d="M-5-15H5V-5H15V5H5V15H-5V5H-15V-5H-5Z" fill="{on}" stroke="#0c3b2c" stroke-width="2"/></g>')
+        if r == 0:
+            out.append(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{c}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="1.4s" repeatCount="indefinite"/></path>')
+    out.append(f'<g><g class="f"><path d="M0 0C-16-20-14-38 0-38S16-20 0 0Z" fill="{c}" stroke="#fff" stroke-width="2.5"/><circle cy="-24" r="5" fill="#fff"/></g><animateMotion path="{d}" dur="7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear"/></g>')
+    return card(pal, c, 'Pharmacy Finder', ['Photograph a prescription, see', 'which pharmacies nearby have', 'the medicine, nearest first.'], '5',
+                'Azure services working together', ''.join(out), 'Smart Pharmacy Finder: prescription to nearest pharmacy, on five Azure services')
+
+
+def unimaster(pal):
+    """A campus: courses and quizzes behind a gate that checks who you are."""
+    iso, rng, out = Iso(500, 112, 27), random.Random(3), []
+    c = TILES['rose']
+    out.append(iso.box(-1, -1, -.5, 12.2, 8.4, .5, pal['ground'], pal))
+    out.append(iso.top(4.6, 3.6, 0, 1.3, 3.8, pal['road']))
+    out.append(iso.box(.2, -.2, 0, 10, 2.2, 2, pal['plaster'][0], pal, c))
+    out.append(iso.windows(.2, 2, 10, 2.1, pal, rng, z0=.5, step=.7, size=(.3, .42)))
+    out.append(iso.windows(10.2, -.2, 2.2, 2.1, pal, rng, facing='side', z0=.5, step=.7, size=(.3, .42)))
+    for i in range(9):
+        out.append(iso.star(.9 + i * 1.08, .9, 2, .45, shade(c, 1.6), f'class="s" style="animation-delay:{i * .2}s"'))
+    out.append(iso.box(4, .2, 2, 2.4, 1.8, 1.5, pal['plaster'][0], pal, shade(c, .8)))
+    clock = iso.at(5.2, 2, 2.75)
+    out.append(f'<circle cx="{clock[0]:.0f}" cy="{clock[1]:.0f}" r="13" fill="#fff" stroke="{shade(c, .6)}" stroke-width="3"/><path d="M{clock[0]:.0f} {clock[1]:.0f}v-9" stroke="#222" stroke-width="2.5"><animateTransform attributeName="transform" type="rotate" from="0 {clock[0]:.0f} {clock[1]:.0f}" to="360 {clock[0]:.0f} {clock[1]:.0f}" dur="12s" repeatCount="indefinite"/></path>')
+    out.append(iso.front(4.55, 2, 0, 1.4, 1.35, shade(c, .5)))
+    for i, col in enumerate(['cobalt', 'emerald', 'saffron', 'sky']):
+        a, b = iso.at(5.2, 7), iso.at(5.2, 2.3)
+        out.append(f'<g><ellipse rx="6" ry="3" fill="#000" opacity=".25"/><path d="M-6 0Q-7-17 0-17T6 0Z" fill="{TILES[col]}"/><circle cy="-21" r="5" fill="#e9b48c"/><animateMotion path="M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}" dur="8s" begin="-{i * 2}s" repeatCount="indefinite"/></g>')
+    for sx in (3.4, 6.2):
+        out.append(iso.box(sx, 5.2, 0, .8, .8, 1.5, c, pal, shade(c, 1.4)))
+    return card(pal, c, 'UniMaster', ['Courses, quizzes and accounts', 'behind one secured API, tested', 'against a real database.'], '16',
+                'end-to-end tests, run on every push', ''.join(out), 'UniMaster: a university API with 16 end-to-end tests')
+
+
+def urbaiq(pal):
+    """Crossroads that pass traffic to each other. Work in progress, so there is a crane."""
+    iso, out = Iso(572, 98, 21.5), []
+    c = TILES['sky']
+    out.append(iso.box(-.6, -.6, -.5, 12.4, 12, .5, pal['ground'], pal))
+    lanes = [1.2, 5.2, 9.2]
+    for k in lanes:
+        out.append(iso.top(-.6, k, 0, 12.4, 1.1, pal['road']) + iso.top(k, -.6, 0, 1.1, 12, pal['road']))
+    for i, k in enumerate(lanes):
+        out.append(iso.move(iso.car(TILES[['coral', 'saffron', 'rose'][i]], pal, 1.1), (-.6, k + .3), (10.6, k + .3), 7 + i * 2, i))
+        out.append(iso.move(iso.car(TILES[['cobalt', 'emerald', 'saffron'][i]], pal, 1.1, axis='y'), (k + .3, -.6), (k + .3, 10.2), 9 + i, i * 3))
+    for i, x in enumerate(lanes):
+        for j, y in enumerate(lanes):
+            px, py = iso.at(x + 1.3, y + 1.3)
+            out.append(f'<path d="M{px:.0f} {py:.0f}v-24" stroke="{pal["line"]}" stroke-width="3"/><circle cx="{px:.0f}" cy="{py - 26:.0f}" r="5.5" fill="#35e08c"><animate attributeName="fill" values="#35e08c;#35e08c;#ff4b3a;#ff4b3a" keyTimes="0;.5;.5;1" calcMode="discrete" dur="6s" begin="-{(i + j) * 1.1:.1f}s" repeatCount="indefinite"/></circle>')
+    bx, by = iso.at(3.7, 3.9)
+    mast = shade(TILES['saffron'], 1)
+    out.append(f'<g transform="translate({bx:.0f} {by:.0f})" stroke="{mast}" stroke-width="4" fill="none"><path d="M-6 0V-88M6 0V-88M-6-8L6-24-6-40 6-56-6-72 6-84"  stroke-width="3"/><g><path d="M-38-90H96M0-112L96-90M0-112L-38-90M0-88V-112" stroke-width="3.4"/><path d="M78-90V-54" stroke-width="2"/><rect x="66" y="-54" width="24" height="16" fill="{TILES["coral"]}" stroke="none"/><rect x="-42" y="-92" width="16" height="14" fill="#6b7296" stroke="none"/></g></g>')
+    return card(pal, c, 'UrbaIQ', ['A city split like a puzzle: each', 'zone runs its own lights and only', 'talks to its neighbours.'], 'Next',
+                'reinforcement learning, in progress', ''.join(out), 'UrbaIQ: distributed traffic control with reinforcement learning, in progress')
+
+
+def metro(pal):
+    """Skills as a tram network."""
+    W2, H2 = 840, 560
+    night = pal['name'] == 'night'
+    bg, text, soft = ('#0d1533', '#fff8ea', '#b9c2e8') if night else ('#fff6e4', '#121a3a', '#4b557d')
+    lines = [
+        ('Data and AI', 'coral', 150, ['Python', 'scikit-learn', 'LangChain', 'Gemini', 'OCR']),
+        ('Databases', 'saffron', 250, ['PostgreSQL', 'Redis', 'Cassandra', 'MongoDB', 'Neo4j']),
+        ('Back end', 'emerald', 350, ['Django', 'Spring Boot', 'ASP.NET', 'Node.js', 'Struts']),
+        ('Web and cloud', 'cobalt', 450, ['React', 'Next.js', 'TypeScript', 'Docker', 'Azure']),
+    ]
+    out = [f'<rect width="{W2}" height="{H2}" rx="24" fill="{bg}"/>', SIGN.draw('Tram map', 36, 66, 36, text), BODY.draw('Four lines, twenty stops, all in service', 37, 98, 20, soft)]
+    xs = [120, 270, 420, 570, 720]
+    for i, (name, color, y, stops) in enumerate(lines):
+        y += 20
+        col = TILES[color]
+        path = f'M-20 {y - 24}H40Q62 {y - 24} 72 {y - 12}T100 {y}H740Q762 {y} 772 {y + 12}T800 {y + 24}H870'
+        out.append(f'<path d="{path}" fill="none" stroke="{col}" stroke-width="13"/>')
+        out.append(f'<g><rect x="-26" y="-8.5" width="52" height="17" rx="6" fill="{'#fff' if night else '#121a3a'}"/><rect x="-19" y="-4.5" width="9" height="8" rx="2" fill="{col}"/><rect x="-5" y="-4.5" width="9" height="8" rx="2" fill="{col}"/><rect x="9" y="-4.5" width="9" height="8" rx="2" fill="{col}"/>'
+                   f'<animateMotion path="{path}" dur="{13 + i * 3}s" begin="-{i * 4 + 5}s" repeatCount="indefinite" rotate="auto" {"keyPoints=" + chr(34) + "1;0" + chr(34) + " keyTimes=" + chr(34) + "0;1" + chr(34) + " calcMode=" + chr(34) + "linear" + chr(34) if i % 2 else ""}/></g>')
+        for x, stop in zip(xs, stops):
+            out.append(f'<circle cx="{x}" cy="{y}" r="11.5" fill="{bg}" stroke="{text}" stroke-width="5"/>')
+            out.append(BODY.draw(stop, x, y + 41, 21, text, 'middle'))
+        out.append(f'<rect x="{804 - BODY.width(name, 17) - 24:.0f}" y="{y - 47}" width="{BODY.width(name, 17) + 24:.0f}" height="28" rx="14" fill="{col}"/>')
+        out.append(BODY.draw(name, 792, y - 27, 17, '#1a1206' if color in ('saffron', 'coral', 'emerald') else '#ffffff', 'end'))
+    return svg(W2, H2, f'<g clip-path="url(#r)">{"".join(out)}</g>', 'Tram map of skills. ' + '. '.join(f'{n}: {", ".join(s)}' for n, _, _, s in lines), defs=f'<clipPath id="r"><rect width="{W2}" height="{H2}" rx="24"/></clipPath>')
+
+
+if __name__ == '__main__':
+    for pal in (NIGHT, DAY):
+        for draw in (smartcompta, wikimedia, solar, pharmacy, unimaster, urbaiq, metro):
+            (HERE.parent / 'assets' / f'{draw.__name__}-{pal["name"]}.svg').write_text(draw(pal))
