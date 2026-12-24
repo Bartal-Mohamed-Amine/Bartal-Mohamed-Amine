@@ -2,23 +2,36 @@
 
 Fourth-year **Big Data and AI** engineering student at the International University of Rabat. In summer 2026 I interned with an OCP and UM6P team, building an AI project-management platform.
 
-Every district below is something I built. If its code is public, a click takes you there.
+**Try something now:** [UniMaster](https://bartal-mohamed-amine.github.io/UniMaster/), a university platform · [Solar System](https://bartal-mohamed-amine.github.io/solar-system-website/simulation.html), every planet where it really is<br>
+**Hiring?** [medamine.bartal@gmail.com](mailto:medamine.bartal@gmail.com)
+
+## Data and AI
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/battery-night.svg"><img alt="Tetouan Battery: should a city buy a battery? A year of real demand, a forecast, an optimiser, and an answer in dirhams" src="assets/battery-day.svg" width="100%"></picture>
 
 `Python` `DuckDB SQL` `LightGBM` `Linear programming` · code going public soon
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/radar-night.svg"><img alt="Fall Radar: tells falls from everyday movements with radar, without a camera. Macro F1 of 0.90 on the hackathon final test" src="assets/radar-day.svg" width="100%"></picture>
-
-`Python` `Signal processing` `LightGBM` · code going public soon
-
 <a href="https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/smartcompta-night.svg"><img alt="SmartCompta AI: 17 of 24 accounting cases right from start to finish, against 10 of 24 for Gemini alone" src="assets/smartcompta-day.svg" width="100%"></picture></a>
 
 `Python` `Gemini` `Tesseract OCR` `scikit-learn` · with Ali Guelzim
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/radar-night.svg"><img alt="Fall Radar: tells falls from everyday movements with radar, without a camera. Macro F1 of 0.90 on the hackathon final test" src="assets/radar-day.svg" width="100%"></picture>
+
+`Python` `Signal processing` `LightGBM` · code going public soon
+
+<a href="https://github.com/Bartal-Mohamed-Amine/wikimedia-trending-topics-nosql-redis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/wikimedia-night.svg"><img alt="Wikipedia Radar: 883 million log lines over 7 days, ranked in Redis" src="assets/wikimedia-day.svg" width="100%"></picture></a>
+
+`Python` `Redis` `FastAPI` `Docker` · team project
+
+## Products
+
 <a href="https://github.com/Bartal-Mohamed-Amine/educonnect/tree/rebuild"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/educonnect-night.svg"><img alt="EduConnect: scholarships, free courses and visa rules for students, with 18 country guides in five languages" src="assets/educonnect-day.svg" width="100%"></picture></a>
 
 `TypeScript` `Expo` `Express` `PostgreSQL` · the new version is on the `rebuild` branch
+
+<a href="https://github.com/Bartal-Mohamed-Amine/UniMaster"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/unimaster-night.svg"><img alt="UniMaster: a university platform with 22 API tests and a full browser test" src="assets/unimaster-day.svg" width="100%"></picture></a>
+
+`Node.js` `Express` `PostgreSQL` `Docker` · [open the live demo](https://bartal-mohamed-amine.github.io/UniMaster/)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/safar-night.svg"><img alt="Safar: a car rental agency from booking to invoice, in Java, with 48 automated tests" src="assets/safar-day.svg" width="100%"></picture>
 
@@ -28,21 +41,17 @@ Every district below is something I built. If its code is public, a click takes 
 
 `C#` `ASP.NET Core` `SQLite` `three.js` · code on request
 
-<a href="https://github.com/Bartal-Mohamed-Amine/wikimedia-trending-topics-nosql-redis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/wikimedia-night.svg"><img alt="Wikipedia Radar: 883 million log lines over 7 days, ranked in Redis" src="assets/wikimedia-day.svg" width="100%"></picture></a>
-
-`Python` `Redis` `FastAPI` `Docker` · team project
-
-<a href="https://github.com/Bartal-Mohamed-Amine/solar-system-website"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/solar-night.svg"><img alt="Solar System: planet positions within 0.2 degrees of Astropy" src="assets/solar-day.svg" width="100%"></picture></a>
-
-`JavaScript` `Canvas` `Orbital mechanics` · [open the live simulation](https://bartal-mohamed-amine.github.io/solar-system-website/simulation.html)
-
-<a href="https://github.com/Bartal-Mohamed-Amine/UniMaster"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/unimaster-night.svg"><img alt="UniMaster: a university platform with 22 API tests and a full browser test" src="assets/unimaster-day.svg" width="100%"></picture></a>
-
-`Node.js` `Express` `PostgreSQL` `Docker` · [open the live demo](https://bartal-mohamed-amine.github.io/UniMaster/)
+<details>
+<summary><b>More districts</b>: a pharmacy finder, a solar system, a smart city, and earlier work</summary>
+<br>
 
 <a href="https://github.com/Bartal-Mohamed-Amine/smart-pharmacy-finder"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pharmacy-night.svg"><img alt="Smart Pharmacy Finder: from a prescription to the nearest pharmacy, on five Azure services" src="assets/pharmacy-day.svg" width="100%"></picture></a>
 
 `Java` `Spring Boot` `Azure` · with Mohamed Raiss and Israe Boukri
+
+<a href="https://github.com/Bartal-Mohamed-Amine/solar-system-website"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/solar-night.svg"><img alt="Solar System: planet positions within 0.2 degrees of Astropy" src="assets/solar-day.svg" width="100%"></picture></a>
+
+`JavaScript` `Canvas` `Orbital mechanics` · [open the live simulation](https://bartal-mohamed-amine.github.io/solar-system-website/simulation.html)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/urbaiq-night.svg"><img alt="UrbaIQ: distributed traffic control with reinforcement learning, in progress" src="assets/urbaiq-day.svg" width="100%"></picture>
 
@@ -56,8 +65,8 @@ Under construction. No code to show yet.
 - **EliteRentals**: luxury car rental, in Symfony, React, Docker and Redis
 - **LibraX**: a library with several branches, in Django, PostgreSQL and Celery
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills. Data and AI: Python, scikit-learn, LangChain, Gemini, OCR. Databases: PostgreSQL, Redis, Cassandra, MongoDB, Neo4j. Back end: Django, Spring Boot, ASP.NET, Node.js, Struts. Web and cloud: React, Next.js, TypeScript, Docker, Azure" src="assets/metro-day.svg" width="100%"></picture>
+</details>
 
-**Hiring for data, AI or software?** Write to [medamine.bartal@gmail.com](mailto:medamine.bartal@gmail.com).
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills. Data and AI: Python, scikit-learn, LangChain, Gemini, OCR. Databases: PostgreSQL, Redis, Cassandra, MongoDB, Neo4j. Back end: Django, Spring Boot, ASP.NET, Node.js, Struts. Web and cloud: React, Next.js, TypeScript, Docker, Azure" src="assets/metro-day.svg" width="100%"></picture>
 
 <sub>Switch GitHub between light and dark mode and the sun sets over the city. No template: [a few hundred lines of Python](build/) draw all of it.</sub>
