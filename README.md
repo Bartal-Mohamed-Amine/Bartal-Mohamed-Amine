@@ -7,6 +7,10 @@ Fourth-year **Big Data and AI** engineering student at the International Univers
 
 ## Data and AI
 
+<a href="https://github.com/Bartal-Mohamed-Amine/morocco-dams-from-space"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dams-night.svg"><img alt="Dams from Space: the water behind ten Moroccan dams, measured every week from free satellite images, with 6,600 views over nine years" src="assets/dams-day.svg" width="100%"></picture></a>
+
+`Python` `Spark` `Dagster` `Docker` `LightGBM` `Satellite images`
+
 <a href="https://github.com/Bartal-Mohamed-Amine/grid-battery-planner"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/battery-night.svg"><img alt="Tetouan Battery: should a city buy a battery? A year of real demand, a forecast, an optimiser, and an answer in dirhams" src="assets/battery-day.svg" width="100%"></picture></a>
 
 `Python` `DuckDB SQL` `LightGBM` `Linear programming`
@@ -67,6 +71,6 @@ Under construction. No code to show yet.
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills. Data and AI: Python, scikit-learn, LangChain, Gemini, OCR. Databases: PostgreSQL, Redis, Cassandra, MongoDB, Neo4j. Back end: Django, Spring Boot, ASP.NET, Node.js, Struts. Web and cloud: React, Next.js, TypeScript, Docker, Azure" src="assets/metro-day.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills. Data and AI: Python, scikit-learn, LangChain, Gemini, Spark. Databases: PostgreSQL, Redis, Cassandra, MongoDB, Neo4j. Back end: Django, Spring Boot, ASP.NET, Node.js, Struts. Web and cloud: React, Next.js, TypeScript, Docker, Azure" src="assets/metro-day.svg" width="100%"></picture>
 
 <sub>Switch GitHub between light and dark mode and the sun sets over the city. No template: [a few hundred lines of Python](build/) draw all of it.</sub>
