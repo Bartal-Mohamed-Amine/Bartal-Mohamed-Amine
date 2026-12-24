@@ -329,32 +329,42 @@ def urbaiq(pal):
                 'reinforcement learning, in progress', ''.join(out), 'UrbaIQ: distributed traffic control with reinforcement learning, in progress')
 
 
+LINES = [
+    ('Data engineering', 'rose', [('Spark', 'Dams'), ('Dagster', 'Dams'), ('DuckDB', 'Battery'), ('pandas', 'Credit risk'), ('Docker', 'UniMaster'), ('GitHub CI', '7 projects')]),
+    ('Machine learning', 'coral', [('Python', 'Dams'), ('LightGBM', 'Fall Radar'), ('scikit-learn', 'Credit risk'), ('Optimisation', 'Battery'), ('Gemini', 'SmartCompta'), ('OCR', 'SmartCompta')]),
+    ('Databases', 'saffron', [('PostgreSQL', 'UniMaster'), ('MySQL', 'Safar'), ('Redis', 'Wikipedia'), ('Cassandra', 'Labs'), ('MongoDB', 'Labs'), ('Neo4j', 'Labs')]),
+    ('Back end', 'emerald', [('Node.js', 'UniMaster'), ('Spring Boot', 'Pharmacy'), ('Struts 2', 'Safar'), ('ASP.NET', 'Maâlem'), ('Django', 'LibraX'), ('FastAPI', 'Wikipedia')]),
+    ('Web, mobile, cloud', 'cobalt', [('React', 'CampusNexus'), ('TypeScript', 'EduConnect'), ('Expo', 'EduConnect'), ('three.js', 'Maâlem'), ('Canvas', 'Dams'), ('Azure', 'Pharmacy')]),
+]
+
+
 def metro(pal):
-    """Skills as a tram network."""
-    W2, H2 = 840, 560
+    """Skills as a tram network. Under each stop, a project that uses it."""
+    W2, H2 = 840, 740
     night = pal['name'] == 'night'
     bg, text, soft = ('#0d1533', '#fff8ea', '#b9c2e8') if night else ('#fff6e4', '#121a3a', '#4b557d')
-    lines = [
-        ('Data and AI', 'coral', 150, ['Python', 'scikit-learn', 'LangChain', 'Gemini', 'Spark']),
-        ('Databases', 'saffron', 250, ['PostgreSQL', 'Redis', 'Cassandra', 'MongoDB', 'Neo4j']),
-        ('Back end', 'emerald', 350, ['Django', 'Spring Boot', 'ASP.NET', 'Node.js', 'Struts']),
-        ('Web and cloud', 'cobalt', 450, ['React', 'Next.js', 'TypeScript', 'Docker', 'Azure']),
-    ]
-    out = [f'<rect width="{W2}" height="{H2}" rx="24" fill="{bg}"/>', SIGN.draw('Tram map', 36, 66, 36, text), BODY.draw('Four lines, twenty stops, all in service', 37, 98, 20, soft)]
-    xs = [120, 270, 420, 570, 720]
-    for i, (name, color, y, stops) in enumerate(lines):
-        y += 20
+    out = [f'<rect width="{W2}" height="{H2}" rx="24" fill="{bg}"/>', SIGN.draw('Tram map', 36, 66, 36, text), BODY.draw('Under each stop, a project that uses it', 37, 98, 20, soft)]
+    xs = [88 + 133 * i for i in range(6)]
+    for i, (name, color, stops) in enumerate(LINES):
+        y = 172 + 118 * i
         col = TILES[color]
-        path = f'M-20 {y - 24}H40Q62 {y - 24} 72 {y - 12}T100 {y}H740Q762 {y} 772 {y + 12}T800 {y + 24}H870'
+        path = f'M-20 {y - 24}H8Q26 {y - 24} 34 {y - 12}T60 {y}H776Q792 {y} 800 {y + 12}T826 {y + 24}H870'
         out.append(f'<path d="{path}" fill="none" stroke="{col}" stroke-width="13"/>')
-        out.append(f'<g><rect x="-26" y="-8.5" width="52" height="17" rx="6" fill="{'#fff' if night else '#121a3a'}"/><rect x="-19" y="-4.5" width="9" height="8" rx="2" fill="{col}"/><rect x="-5" y="-4.5" width="9" height="8" rx="2" fill="{col}"/><rect x="9" y="-4.5" width="9" height="8" rx="2" fill="{col}"/>'
-                   f'<animateMotion path="{path}" dur="{13 + i * 3}s" begin="-{i * 4 + 5}s" repeatCount="indefinite" rotate="auto" {"keyPoints=" + chr(34) + "1;0" + chr(34) + " keyTimes=" + chr(34) + "0;1" + chr(34) + " calcMode=" + chr(34) + "linear" + chr(34) if i % 2 else ""}/></g>')
-        for x, stop in zip(xs, stops):
+        back = ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' if i % 2 else ''
+        body = '#fff' if night else '#121a3a'
+        out.append(f'<g><rect x="-26" y="-8.5" width="52" height="17" rx="6" fill="{body}"/>' + ''.join(f'<rect x="{x}" y="-4.5" width="9" height="8" rx="2" fill="{col}"/>' for x in (-19, -5, 9))
+                   + f'<animateMotion path="{path}" dur="{13 + i * 3}s" begin="-{i * 4 + 5}s" repeatCount="indefinite" rotate="auto"{back}/></g>')
+        for x, (stop, project) in zip(xs, stops):
             out.append(f'<circle cx="{x}" cy="{y}" r="11.5" fill="{bg}" stroke="{text}" stroke-width="5"/>')
-            out.append(BODY.draw(stop, x, y + 41, 21, text, 'middle'))
-        out.append(f'<rect x="{804 - BODY.width(name, 17) - 24:.0f}" y="{y - 47}" width="{BODY.width(name, 17) + 24:.0f}" height="28" rx="14" fill="{col}"/>')
-        out.append(BODY.draw(name, 792, y - 27, 17, '#1a1206' if color in ('saffron', 'coral', 'emerald') else '#ffffff', 'end'))
-    return svg(W2, H2, f'<g clip-path="url(#r)">{"".join(out)}</g>', 'Tram map of skills. ' + '. '.join(f'{n}: {", ".join(s)}' for n, _, _, s in lines), defs=f'<clipPath id="r"><rect width="{W2}" height="{H2}" rx="24"/></clipPath>')
+            out.append(BODY.draw(stop, x, y + 38, 20, text, 'middle') + BODY.draw(project, x, y + 60, 17, soft, 'middle'))
+        wide = BODY.width(name, 17) + 24
+        out.append(f'<rect x="{804 - wide:.0f}" y="{y - 47}" width="{wide:.0f}" height="28" rx="14" fill="{col}"/>')
+        out.append(BODY.draw(name, 792, y - 27, 17, '#ffffff' if color == 'cobalt' else '#1a1206', 'end'))
+    return svg(W2, H2, f'<g clip-path="url(#r)">{"".join(out)}</g>', legend(), defs=f'<clipPath id="r"><rect width="{W2}" height="{H2}" rx="24"/></clipPath>')
+
+
+def legend():
+    return 'Tram map of skills, with a project for each. ' + '. '.join(f'{n}: ' + ', '.join(f'{s} ({p})' for s, p in stops) for n, _, stops in LINES)
 
 
 if __name__ == '__main__':
