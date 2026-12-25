@@ -360,8 +360,8 @@ def urbaiq(pal):
     bx, by = iso.at(3.7, 3.9)
     mast = shade(TILES['saffron'], 1)
     out.append(f'<g transform="translate({bx:.0f} {by:.0f})" stroke="{mast}" stroke-width="4" fill="none"><path d="M-6 0V-88M6 0V-88M-6-8L6-24-6-40 6-56-6-72 6-84"  stroke-width="3"/><g><path d="M-38-90H96M0-112L96-90M0-112L-38-90M0-88V-112" stroke-width="3.4"/><path d="M78-90V-54" stroke-width="2"/><rect x="66" y="-54" width="24" height="16" fill="{TILES["coral"]}" stroke="none"/><rect x="-42" y="-92" width="16" height="14" fill="#6b7296" stroke="none"/></g></g>')
-    return card(pal, c, 'UrbaIQ', ['When a traffic camera fails,', 'the lights next door notice', 'and become its eyes.'], '1 min',
-                'to catch a frozen camera, in simulation', ''.join(out), 'UrbaIQ: when a traffic camera fails, the lights next door notice and become its eyes')
+    return card(pal, c, 'UrbaIQ', ['Road signs that share the', 'traffic, and lights that', 'survive broken cameras.'], '13%',
+                'faster than GPS for all, simulated in Maârif', ''.join(out), 'UrbaIQ: road signs that share the traffic, and lights that survive broken cameras')
 
 
 LINES = [
