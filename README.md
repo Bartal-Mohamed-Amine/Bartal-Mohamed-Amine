@@ -19,6 +19,10 @@ Fourth-year **Big Data and AI** engineering student at the International Univers
 
 `Python` `DuckDB SQL` `LightGBM` `Linear programming`
 
+<a href="https://github.com/Bartal-Mohamed-Amine/urbaiq"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/urbaiq-night.svg"><img alt="UrbaIQ: traffic lights that learn alone and talk to their neighbours, in progress" src="assets/urbaiq-day.svg" width="100%"></picture></a>
+
+`Python` `PyTorch` `Reinforcement learning` `SUMO` · in progress
+
 <a href="https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/smartcompta-night.svg"><img alt="SmartCompta AI: 17 of 24 accounting cases right from start to finish, against 10 of 24 for Gemini alone" src="assets/smartcompta-day.svg" width="100%"></picture></a>
 
 `Python` `Gemini` `Tesseract OCR` `scikit-learn` · with Ali Guelzim
@@ -50,7 +54,7 @@ Fourth-year **Big Data and AI** engineering student at the International Univers
 `C#` `ASP.NET Core` `SQLite` `three.js` · code on request
 
 <details>
-<summary><b>More districts</b>: a pharmacy finder, a solar system, a smart city, and earlier work</summary>
+<summary><b>More districts</b>: a pharmacy finder, a solar system, and earlier work</summary>
 <br>
 
 <a href="https://github.com/Bartal-Mohamed-Amine/smart-pharmacy-finder"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pharmacy-night.svg"><img alt="Smart Pharmacy Finder: from a prescription to the nearest pharmacy, on five Azure services" src="assets/pharmacy-day.svg" width="100%"></picture></a>
@@ -60,10 +64,6 @@ Fourth-year **Big Data and AI** engineering student at the International Univers
 <a href="https://github.com/Bartal-Mohamed-Amine/solar-system-website"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/solar-night.svg"><img alt="Solar System: planet positions within 0.2 degrees of Astropy" src="assets/solar-day.svg" width="100%"></picture></a>
 
 `JavaScript` `Canvas` `Orbital mechanics` · [open the live simulation](https://bartal-mohamed-amine.github.io/solar-system-website/simulation.html)
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/urbaiq-night.svg"><img alt="UrbaIQ: distributed traffic control with reinforcement learning, in progress" src="assets/urbaiq-day.svg" width="100%"></picture>
-
-Under construction. No code to show yet.
 
 **Also built, without public code**
 
@@ -75,6 +75,6 @@ Under construction. No code to show yet.
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills, with a project for each. Data engineering: Spark (Dams), Dagster (Dams), DuckDB (Battery), Kafka (Card fraud), Docker (EliteRentals), GitHub CI (8 projects). Machine learning: Python (Dams), LightGBM (Fall Radar), scikit-learn (Credit risk), Optimisation (Battery), Gemini (SmartCompta), OCR (SmartCompta). Databases: PostgreSQL (UniMaster), MySQL (SEMS), Redis (Card fraud), Cassandra (Labs), MongoDB (Labs), Neo4j (Labs). Back end: Node.js (UniMaster), Spring Boot (Card fraud), Struts 2 (Safar), ASP.NET (Maâlem), Django (LibraX), FastAPI (Wikipedia). Web, mobile, cloud: React (CampusNexus), TypeScript (EduConnect), Expo (EduConnect), three.js (Maâlem), Canvas (Solar System), Azure (Pharmacy)" src="assets/metro-day.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metro-night.svg"><img alt="Tram map of skills, with a project for each. Data engineering: Spark (Dams), Dagster (Dams), DuckDB (Battery), Kafka (Card fraud), Docker (EliteRentals), GitHub CI (9 projects). Machine learning: Python (Dams), LightGBM (Fall Radar), scikit-learn (Credit risk), Optimisation (Battery), Gemini (SmartCompta), PyTorch (UrbaIQ). Databases: PostgreSQL (UniMaster), MySQL (SEMS), Redis (Card fraud), Cassandra (Labs), MongoDB (Labs), Neo4j (Labs). Back end: Node.js (UniMaster), Spring Boot (Card fraud), Struts 2 (Safar), ASP.NET (Maâlem), Django (LibraX), FastAPI (Wikipedia). Web, mobile, cloud: React (CampusNexus), TypeScript (EduConnect), Expo (EduConnect), three.js (Maâlem), Canvas (Solar System), Azure (Pharmacy)" src="assets/metro-day.svg" width="100%"></picture>
 
 <sub>Switch GitHub between light and dark mode and the sun sets over the city. No template: [a few hundred lines of Python](build/) draw all of it.</sub>
