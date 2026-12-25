@@ -19,7 +19,7 @@ Fourth-year **Big Data and AI** engineering student at the International Univers
 
 `Python` `DuckDB SQL` `LightGBM` `Linear programming`
 
-<a href="https://github.com/Bartal-Mohamed-Amine/urbaiq"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/urbaiq-night.svg"><img alt="UrbaIQ: traffic lights that learn alone and talk to their neighbours, in progress" src="assets/urbaiq-day.svg" width="100%"></picture></a>
+<a href="https://github.com/Bartal-Mohamed-Amine/urbaiq"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/urbaiq-night.svg"><img alt="UrbaIQ: when a traffic camera fails, the lights next door notice and become its eyes. A frozen camera is caught in 53 seconds, in simulation" src="assets/urbaiq-day.svg" width="100%"></picture></a>
 
 `Python` `PyTorch` `Reinforcement learning` `SUMO` · in progress
 
