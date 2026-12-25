@@ -19,7 +19,7 @@ Fourth-year **Big Data and AI** engineering student at the International Univers
 
 `Python` `DuckDB SQL` `LightGBM` `Linear programming`
 
-<a href="https://github.com/Bartal-Mohamed-Amine/urbaiq"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/urbaiq-night.svg"><img alt="UrbaIQ: when a traffic camera fails, the lights next door notice and become its eyes. A frozen camera is caught in about a minute, in simulation" src="assets/urbaiq-day.svg" width="100%"></picture></a>
+<a href="https://github.com/Bartal-Mohamed-Amine/urbaiq"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/urbaiq-night.svg"><img alt="UrbaIQ: road signs that share the traffic, and lights that survive broken cameras. 13% faster than if every driver had GPS, simulated in the real streets of Maârif, Casablanca." src="assets/urbaiq-day.svg" width="100%"></picture></a>
 
 `Python` `PyTorch` `Reinforcement learning` `SUMO` · in progress
 
