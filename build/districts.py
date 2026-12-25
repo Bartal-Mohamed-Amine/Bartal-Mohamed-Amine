@@ -360,13 +360,13 @@ def urbaiq(pal):
     bx, by = iso.at(3.7, 3.9)
     mast = shade(TILES['saffron'], 1)
     out.append(f'<g transform="translate({bx:.0f} {by:.0f})" stroke="{mast}" stroke-width="4" fill="none"><path d="M-6 0V-88M6 0V-88M-6-8L6-24-6-40 6-56-6-72 6-84"  stroke-width="3"/><g><path d="M-38-90H96M0-112L96-90M0-112L-38-90M0-88V-112" stroke-width="3.4"/><path d="M78-90V-54" stroke-width="2"/><rect x="66" y="-54" width="24" height="16" fill="{TILES["coral"]}" stroke="none"/><rect x="-42" y="-92" width="16" height="14" fill="#6b7296" stroke="none"/></g></g>')
-    return card(pal, c, 'UrbaIQ', ['A city split like a puzzle: each', 'zone runs its own lights and only', 'talks to its neighbours.'], 'Next',
-                'reinforcement learning, in progress', ''.join(out), 'UrbaIQ: distributed traffic control with reinforcement learning, in progress')
+    return card(pal, c, 'UrbaIQ', ['Traffic lights that learn alone', 'and talk to their neighbours.', 'Does it help? Testing now.'], '16',
+                'intersections in the first test city', ''.join(out), 'UrbaIQ: traffic lights that learn alone and talk to their neighbours, in progress')
 
 
 LINES = [
-    ('Data engineering', 'rose', [('Spark', 'Dams'), ('Dagster', 'Dams'), ('DuckDB', 'Battery'), ('Kafka', 'Card fraud'), ('Docker', 'EliteRentals'), ('GitHub CI', '8 projects')]),
-    ('Machine learning', 'coral', [('Python', 'Dams'), ('LightGBM', 'Fall Radar'), ('scikit-learn', 'Credit risk'), ('Optimisation', 'Battery'), ('Gemini', 'SmartCompta'), ('OCR', 'SmartCompta')]),
+    ('Data engineering', 'rose', [('Spark', 'Dams'), ('Dagster', 'Dams'), ('DuckDB', 'Battery'), ('Kafka', 'Card fraud'), ('Docker', 'EliteRentals'), ('GitHub CI', '9 projects')]),
+    ('Machine learning', 'coral', [('Python', 'Dams'), ('LightGBM', 'Fall Radar'), ('scikit-learn', 'Credit risk'), ('Optimisation', 'Battery'), ('Gemini', 'SmartCompta'), ('PyTorch', 'UrbaIQ')]),
     ('Databases', 'saffron', [('PostgreSQL', 'UniMaster'), ('MySQL', 'SEMS'), ('Redis', 'Card fraud'), ('Cassandra', 'Labs'), ('MongoDB', 'Labs'), ('Neo4j', 'Labs')]),
     ('Back end', 'emerald', [('Node.js', 'UniMaster'), ('Spring Boot', 'Card fraud'), ('Struts 2', 'Safar'), ('ASP.NET', 'Maâlem'), ('Django', 'LibraX'), ('FastAPI', 'Wikipedia')]),
     ('Web, mobile, cloud', 'cobalt', [('React', 'CampusNexus'), ('TypeScript', 'EduConnect'), ('Expo', 'EduConnect'), ('three.js', 'Maâlem'), ('Canvas', 'Solar System'), ('Azure', 'Pharmacy')]),
